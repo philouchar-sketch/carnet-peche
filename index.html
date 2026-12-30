@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c43">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Carnet de pêche</title>
+</head>
+<body>
+  <header><span class="brand">CARNET DE TERRAIN</span><h1>Carnet de pêche</h1><p>Vos prises, au bord de l’eau.</p></header>
+  <main>
+    <nav aria-label="Navigation"><button id="tab-form" class="active" type="button">Saisie</button><button id="tab-history" type="button">Historique</button></nav>
+    <section id="form-panel">
+      <h2 id="form-title">Nouvelle capture</h2>
+      <form id="capture-form">
+        <div class="row"><label>Date<input id="date" type="date" required></label><label>Heure<input id="time" type="time" required></label></div>
+        <label>Espèce<input id="species" placeholder="Ex. brochet" required maxlength="80"></label>
+        <label>Lieu de pêche<input id="place" placeholder="Ex. étang du village" maxlength="120"></label>
+        <div class="row"><label>Longueur (cm)<input id="length" type="number" min="0" step="0.1" inputmode="decimal"></label><label>Poids (kg)<input id="weight" type="number" min="0" step="0.001" inputmode="decimal"></label></div>
+        <fieldset><legend>Sort de la capture</legend><div class="choices"><label><input type="radio" name="disposition" value="Remise à l’eau" checked> Remise à l’eau</label><label><input type="radio" name="disposition" value="Gardé"> Gardé</label></div></fieldset>
+        <fieldset><legend>Point GPS</legend><button id="gps" type="button" class="secondary">📍 Relever ma position</button><p id="gps-status" role="status">Aucune position enregistrée.</p><div class="row"><label>Latitude<input id="lat" type="number" min="-90" max="90" step="any" inputmode="decimal"></label><label>Longitude<input id="lon" type="number" min="-180" max="180" step="any" inputmode="decimal"></label></div></fieldset>
+        <label>Notes<textarea id="notes" rows="4" placeholder="Leurres, météo, observations…" maxlength="4000"></textarea></label>
+        <fieldset><legend>Photo (facultative)</legend><label>Ajouter une photo<input id="photo-input" type="file" accept="image/*" capture="environment"></label><img id="photo-preview" alt="Aperçu de la capture" hidden><button id="photo-remove" type="button" class="secondary" hidden>Retirer la photo</button></fieldset>
+        <button class="primary" type="submit">Enregistrer la capture</button>
+        <button id="cancel" type="button" class="secondary" hidden>Annuler la modification</button>
+      </form>
+    </section>
+    <section id="history-panel" hidden><h2>Historique</h2><p id="stats"></p><button id="export" class="secondary" type="button">Exporter vers Excel (.xlsx)</button><div id="entries"></div></section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="xlsx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
